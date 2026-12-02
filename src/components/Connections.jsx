@@ -3,6 +3,7 @@ import { BASE_URL } from "../utils/constants";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addConnections } from "../utils/connectionSlice";
+import { Link } from "react-router-dom";
 const Connections = () => {
   const connections = useSelector((store) => store.connections);
   const dispatch = useDispatch();
@@ -30,9 +31,9 @@ const Connections = () => {
         return (
           <div
             key={_id}
-            className="flex m-4 p-4 rounded-lg bg-base-200 w-1/2 mx-auto"
+            className="grid grid-cols-[auto_1fr_auto] items-center  m-4 p-4 rounded-lg bg-base-200 w-1/2 mx-auto gap-4"
           >
-            <div>
+            <div className="flex items-center">
               {" "}
               <img
                 src={photoUrl}
@@ -46,7 +47,11 @@ const Connections = () => {
               </h2>
               {age && gender && <p>{age + ", " + gender}</p>}
               <p>{about}</p>
+             
             </div>
+            <Link to={`/chat/${_id}`}>
+              <button className="btn btn-primary">Send Message</button>
+            </Link>
           </div>
         );
       })}
